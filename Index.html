@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+   <title>Warung Bu Sari</title>
+   
+<style>
+    *{touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+
+    .menu-title{background:#ff6f00;color:#fff;padding:10px;border-radius:8px;margin:15px 0;font-weight:900;font-size:18px;text-align:center}
+    
+    .kode{position:absolute;top:5px;left:5px;background:#d50000;color:#fff;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:900}
+    
+    .card{position:relative}
+    
+    body{font-family:Arial,sans-serif;background:#b3e5fc;margin:0;padding:10px 12px 110px 12px;text-align:center;min-height:100vh}
+    
+   .logo{width:100%;max-width:400px;height:auto;margin:0 auto 10px;display:block;border-radius:12px}
+   
+    .banner img{width:100%;max-width:600px;display:block;margin:0 auto;border-radius:12px}
+    
+    .subjudul{color:#ff0000;font-size:22px;font-weight:900;margin:10px 0 4px 0}
+    
+    .deskripsi{font-size:15px;color:#222;margin-bottom:16px}
+    
+    .judul{font-size:20px;font-weight:900;margin:16px 0 8px 0}
+    
+    .kategori{margin-bottom:16px;padding:0 8px}
+    
+    .kategori a{color:#fff;text-decoration:none;margin:0 6px;font-size:15px;font-weight:700;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:20px;display:inline-block;margin-bottom:6px;cursor:pointer}
+    
+    .kategori a.active{background:#ff0000}
+    
+    .produk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:600px;margin:0 auto;align-items:stretch}
+    
+    .card{background:#ffb300;border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;height:100%}
+    
+    .card.hide{display:none}
+    
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    
+    .card h3{font-size:16px;margin:8px 0;font-weight:700;color:#222;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+    
+    .harga{color:#d50000;font-weight:700;font-size:15px;margin-bottom:6px}
+    
+    .btn{width:100%;background:#d50000;color:#fff;border:none;padding:12px;border-radius:8px;margin-top:auto;font-weight:700;min-height:48px;font-size:16px;cursor:pointer;pointer-events:auto}
+    
+    .qty-box{display:none;justify-content:center;align-items:center;gap:12px;margin-top:auto;pointer-events:auto}
+    
+    .qty-box button{width:48px;height:48px;border:none;background:#fff;border-radius:8px;font-weight:900;font-size:24px;cursor:pointer;pointer-events:auto}
+    
+    .qty-box span{min-width:32px;font-weight:700;font-size:18px;pointer-events:none}
+    
+     .hapus-btn{background:#666;font-size:13px;padding:8px;border-radius:6px;border:none;color:#fff;margin-top:4px;width:100%;min-height:40px;display:none;cursor:pointer;pointer-events:auto}
+     
+    .keranjang-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,0.2);padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:999}
+    
+     .keranjang-bar button{background:#25D366;color:#fff;border:none;padding:14px 20px;border-radius:8px;font-weight:900;min-height:48px;font-size:16px;cursor:pointer}
+     
+      #total{font-weight:900;font-size:16px}
+      
+      footer{text-align:center;font-size:12px;color:#333;padding:20px 16px;margin-top:20px;line-height:1.6;padding-bottom:90px}
+      
+</style>
+
+</head>
+
+<body>
+  
+   <img src="https://i.ibb.co.com/Gfz8PKMS/IMG-20260701-WA9175.jpg" alt="Logo Warung Bu Sari" class="logo">
+ 
+   <div class="subjudul">warung bela palestina</div>
+
+   <div class="deskripsi">Snack, Minuman, Makanan, Sembako<br>Lengkap</div>
+
+   <div class="judul">DAFTAR PILIHAN,tinggal klik</div>
+
+   <div class="kategori" id="kategori">
+     
+  <a data-kat="all" class="active">Semua</a>
+  <a data-kat="🍪 CEMILAN">🍪 CEMILAN</a> 
+  <a data-kat="🍊 Buah">🍊 Buah</a> 
+  <a data-kat="🥤 Minuman">🥤 Minuman</a> 
+  <a data-kat="siapsaji">herbal/obat-obatan</a> 
+  <a data-kat="sembako">sembako</a> 
+  <a data-kat="atk">Alat tulis kantor</a>
+  </div>
+
+  
+  
+  
+   <div class="produk-grid" id="produk-grid">
+  
+              <div class="card" data-id="roti" data-kat="🍪 CEMILAN">
+    <img src="https://i.ibb.co.com/rf0zP47c/51bc3b80-b5fc-45e0-b8ee-8dd97324d9e3-jpg.jpg" alt="semprong">
+    <h3>semprong</h3>
+    <div class="harga">Rp20.000</div>
+    <button class="btn btn-add" data-id="roti">+Keranjang</button>
+    <div class="qty-box" id="box-roti">
+   <button class="btn-minus" data-id="roti">-</button>
+    <span id="qty-roti">0</span>
+    <button class="btn-plus" data-id="roti">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="roti">x Hapus</button>
+    </div>
+
+
+
+            <div class="card"data-id="kode1" data-kat="🍪 CEMILAN">
+   <img src="https://i.ibb.co.com/84DxBNG2/a1875739-b5ce-4528-9368-cf530e6c3f35-jpg-tplv-aphluv4xwc-white-pad-v1-500-500.jpg" alt="krupuk kulit">
+   <h3>krupuk kulit</h3>
+    <div class="harga">Rp17.500</div>
+    <button class="btn btn-add" data-id="kode1">+Keranjang</button>
+    <div class="qty-box" id="box-kode1">
+   <button class="btn-minus" data-id="kode1">-</button>
+    <span id="qty-kode1">0</span>
+    <button class="btn-plus" data-id="kode1">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode1">x Hapus</button>
+    </div>
+
+
+               <div class="card"data-id="kode2" data-kat="🍪 CEMILAN">
+   <img src="https://i.ibb.co.com/jZwmTqGT/b82dc07b313b0842e8ad11b5bd7397fa.jpg" alt="kacang kulit">
+   <h3>kacang kulit</h3>
+   <div class="harga">Rp15.000</div>
+    <button class="btn btn-add" data-id="kode2">+Keranjang</button>
+    <div class="qty-box" id="box-kode2">
+   <button class="btn-minus" data-id="kode2">-</button>
+    <span id="qty-kode2">0</span>
+    <button class="btn-plus" data-id="kode2">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode2">x Hapus</button>
+    </div>
+   
+   
+
+               <div class="card"data-id="kode3" data-kat="🍪 CEMILAN">
+  <img src="https://i.ibb.co.com/0jz67nT3/S581bea4b3f6a4f4a980e91b1c9f57e5f-D-jpg-720x720q80.jpg" alt="kripik tempe tepung">
+   <h3>kripik tempe tepung</h3>
+   <div class="harga">Rp17.500</div>
+    <button class="btn btn-add" data-id="kode3">+Keranjang</button>
+    <div class="qty-box" id="box-kode3">
+   <button class="btn-minus" data-id="kode3">-</button>
+    <span id="qty-kode3">0</span>
+    <button class="btn-plus" data-id="kode3">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode3">x Hapus</button>
+    </div>
+   
+   
+     
+     
+     
+     
+
+              <div class="card"data-id="kode4" data-kat="🍪 CEMILAN">
+     <img src="https://i.ibb.co.com/tWqz2D1/1234521.jpg" alt="kripik tempe tapioka">            
+    <h3>kripik tempe tapioka</h3>
+    <div class="harga">Rp17.500</div>
+    <button class="btn btn-add" data-id="kode4">+Keranjang</button>
+    <div class="qty-box" id="box-kode4">
+   <button class="btn-minus" data-id="kode4">-</button>
+    <span id="qty-kode4">0</span>
+    <button class="btn-plus" data-id="kode4">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode4">x Hapus</button>
+    </div>
+   
+    
+
+               <div class="card"data-id="kode5" data-kat="🍪 CEMILAN">
+     <img src="https://i.ibb.co.com/Z1SwXDQ6/e436643e9b2fe98235af29e8520c2fa1-jpg-720x720q80.jpg" alt="singkong balado">             
+  <h3>singkong balado</h3>
+ <div class="harga">Rp17.500</div>
+    <button class="btn btn-add" data-id="kode5">+Keranjang</button>
+    <div class="qty-box" id="box-kode5">
+   <button class="btn-minus" data-id="kode5">-</button>
+    <span id="qty-kode5">0</span>
+    <button class="btn-plus" data-id="kode5">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode5">x Hapus</button>
+    </div>
+   
+               
+               
+               <div class="card"data-id="kode6" data-kat="🍪 CEMILAN">
+   <img src="https://i.ibb.co.com/BV8drsV1/S18af9b3f06d3424ba91a2da52d7de149-T-jpg-720x720q80.jpg" alt="kacang atom">             
+  <h3>kacang atom</h3>
+  <div class="harga">Rp15.000</div>
+    <button class="btn btn-add" data-id="kode6">+Keranjang</button>
+    <div class="qty-box" id="box-kode6">
+   <button class="btn-minus" data-id="kode6">-</button>
+    <span id="qty-kode6">0</span>
+    <button class="btn-plus" data-id="kode6">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode6">x Hapus</button>
+    </div>
+   
+   
+
+             <div class="card"data-id="kode7" data-kat="🍪 CEMILAN">
+   <img src="https://i.ibb.co.com/Wh9KVrQ/8388471-f9d5adc8-d977-4fec-a606-9bc309cd07a8-700-640.jpg" alt="kacang polong">
+  <h3>kacang polong</h3>
+  <div class="harga">Rp16.000</div>
+    <button class="btn btn-add" data-id="kode7">+Keranjang</button>
+    <div class="qty-box" id="box-kode7">
+   <button class="btn-minus" data-id="kode7">-</button>
+    <span id="qty-kode7">0</span>
+    <button class="btn-plus" data-id="kode7">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode7">x Hapus</button>
+    </div>
+   
+   
+
+             <div class="card"data-id="kode8" data-kat="🍪 CEMILAN">
+   
+   <img src="https://i.ibb.co.com/35jfX0Jb/df7af77f79b5ed079346e0265f09f975.jpg" alt="sumpia"> 
+   <h3>sumpia</h3>
+  <div class="harga">Rp15.000</div>
+    <button class="btn btn-add" data-id="kode8">+Keranjang</button>
+    <div class="qty-box" id="box-kode8">
+   <button class="btn-minus" data-id="kode8">-</button>
+    <span id="qty-kode8">0</span>
+    <button class="btn-plus" data-id="kode8">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode8">x Hapus</button>
+    </div>
+   
+
+               <div class="card"data-id="kode9" data-kat="🍪 CEMILAN">
+  <img src="https://i.ibb.co.com/nNH4n2v4/images.jpg" alt="sumpia abon">             
+   <h3>sumpia abon</h3>
+   <div class="harga">Rp17.000</div>
+    <button class="btn btn-add" data-id="kode9">+Keranjang</button>
+    <div class="qty-box" id="box-kode9">
+   <button class="btn-minus" data-id="kode9">-</button>
+    <span id="qty-kode9">0</span>
+    <button class="btn-plus" data-id="kode9">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode9">x Hapus</button>
+    </div>
+   
+   
+
+               <div class="card"data-id="kode10" data-kat="🍪 CEMILAN">
+     <img src="https://i.ibb.co.com/r2NVDYv7/images-2.jpg" alt="pastel kering">            
+    <h3>pastel kering</h3>
+   <div class="harga">Rp16.000</div>
+    <button class="btn btn-add" data-id="kode10">+Keranjang</button>
+    <div class="qty-box" id="box-kode10">
+   <button class="btn-minus" data-id="kode10">-</button>
+    <span id="qty-kode10">0</span>
+    <button class="btn-plus" data-id="kode10">+</button>
+    </div>
+    
+    <button class="hapus-btn" data-id="kode10">x Hapus</button>
+    </div>
+   
+    
+  
+                <div class="card" data-id="minyak" data-kat="sembako">
+    <img src="minyak.jpg" alt="Minyak Goreng 2L">
+    <h3>Minyak Goreng 2L</h3>
+    <div class="harga">Rp40.900</div>
+    <button class="btn btn-add" data-id="minyak">+Keranjang</button>
+    <div class="qty-box" id="box-minyak">
+      <button class="btn-minus" data-id="minyak">-</button>
+      <span id="qty-minyak">0</span>
+      <button class="btn-plus" data-id="minyak">+</button>
+    </div>
+    <button class="hapus-btn" data-id="minyak">x Hapus</button>
+  </div>
+  
+  
+  <div class="card" data-id="jeruk" data-kat="🍊 Buah">
+    <img src="https://i.ibb.co.com/dsXMWrj7/300961-e73e1a52-8462-491c-882d-0039c264a71a.jpg" alt="semangka">
+    <h3>semangka</h3>
+    <div class="harga">Rp13.000</div>
+    <button class="btn btn-add" data-id="jeruk">+Keranjang</button>
+    <div class="qty-box" id="box-jeruk">
+      <button class="btn-minus" data-id="jeruk">-</button>
+      <span id="qty-jeruk">0</span>
+      <button class="btn-plus" data-id="jeruk">+</button>
+    </div>
+    <button class="hapus-btn" data-id="jeruk">x Hapus</button>
+  </div>
+  
+  
+  
+              <div class="card" data-id="air" data-kat="🥤 Minuman">
+    <img src="https://i.ibb.co.com/gFXFzZMR/no-brand-instant-sameday-neo-hass-600ml-isi-24-botol-air-minum-neo-hass-600-ml-dus-full02.jpg" alt="Air Mineral 600ml">
+    <h3>Air Mineral 600ml</h3>
+    <div class="harga">Rp2.000</div>
+    <button class="btn btn-add" data-id="air">+Keranjang</button>
+    <div class="qty-box" id="box-air">
+      <button class="btn-minus" data-id="air">-</button>
+      <span id="qty-air">0</span>
+      <button class="btn-plus" data-id="air">+</button>
+    </div>
+    <button class="hapus-btn" data-id="air">x Hapus</button>
+  </div>
+  
+  
+              <div class="card" data-id="air1" data-kat="🥤 Minuman">
+    <img src="https://i.ibb.co.com/23xp4L4P/e2e87b5adf16e32b473c0f152d46f78e.jpg" alt="es kopi good day">
+    <h3>es kopi good day</h3>
+    <div class="harga">Rp6.000</div>
+    <button class="btn btn-add" data-id="air1">+Keranjang</button>
+    <div class="qty-box" id="box-air1">
+      <button class="btn-minus" data-id="air1">-</button>
+      <span id="qty-air1">0</span>
+      <button class="btn-plus" data-id="air1">+</button>
+    </div>
+    <button class="hapus-btn" data-id="air1">x Hapus</button>
+  </div>
+  
+  
+              <div class="card" data-id="air2" data-kat="🥤 Minuman">
+    <img src="https://i.ibb.co.com/pv8cLRvH/053837600-1700672532-shutterstock-2297180289.jpg" alt="jus alpukat">
+    <h3>jus alpukat</h3>
+    <div class="harga">Rp18.000</div>
+    <button class="btn btn-add" data-id="air2">+Keranjang</button>
+    <div class="qty-box" id="box-air2">
+      <button class="btn-minus" data-id="air2">-</button>
+      <span id="qty-air2">0</span>
+      <button class="btn-plus" data-id="air2">+</button>
+    </div>
+    <button class="hapus-btn" data-id="air2">x Hapus</button>
+  </div>
+  
+  
+  
+  
+              <div class="card" data-id="air1" data-kat="🥤 Minuman">
+    <img src="https://i.ibb.co.com/gFXFzZMR/no-brand-instant-sameday-neo-hass-600ml-isi-24-botol-air-minum-neo-hass-600-ml-dus-full02.jpg" alt="Air Mineral 1500ml">
+    <h3>Air Mineral 1500ml</h3>
+    <div class="harga">Rp5.000</div>
+    <button class="btn btn-add" data-id="air1">+Keranjang</button>
+    <div class="qty-box" id="box-air1">
+      <button class="btn-minus" data-id="air1">-</button>
+      <span id="qty-air1">0</span>
+      <button class="btn-plus" data-id="air1">+</button>
+    </div>
+    <button class="hapus-btn" data-id="air1">x Hapus</button>
+  </div>
+  
+  
+  
+</div>
+
+<footer>
+  © 2026 <br>JASA website developer programmer<br>WA: 0838-8086-601
+</footer>
+
+<div class="keranjang-bar">
+  <div>Total: <span id="total">Rp0</span> | <span id="jumlah">0</span> item</div>
+  <button id="btn-wa">Checkout WA</button>
+</div>
+<script>
+let keranjang = JSON.parse(localStorage.getItem('keranjang_warung')) || [];
+const produk = {
+  roti:{nama:"semprong",harga:20000},minyak:{nama:"Minyak Goreng 2L",harga:40900},
+  jeruk:{nama:"semangka",harga:13000}, 
+  air:{nama:"Air Mineral 600ml",harga:2000},
+  air1:{nama:"Air Mineral 1500ml",harga:5000},
+  air2:{nama:"es kopi good day",harga:6000},
+  air3:{nama:"jus alpukat",harga:18000},
+  
+  kode1:{nama:"krupuk kulit",harga:17500}, kode2:{nama:"kacang kulit",harga:15000},
+  kode3:{nama:"kripik tempe tepung",harga:17500}, kode4:{nama:"kripik tempe tapioka",harga:17500},
+  kode5:{nama:"singkong balado",harga:17500}, kode6:{nama:"kacang atom",harga:15000},
+  kode7:{nama:"kacang polong",harga:16000}, kode8:{nama:"sumpia",harga:15000},
+  kode9:{nama:"sumpia abon",harga:17000},
+  kode10:{nama:"pastel kering",harga:16000}
+};
+
+function save(){localStorage.setItem('keranjang_warung',JSON.stringify(keranjang));render();}
+function addToCart(id){const item=keranjang.find(x=>x.id===id); if(item){item.qty++;}else{keranjang.push({id,qty:1});} save();}
+function tambahQty(id){const item=keranjang.find(x=>x.id===id); if(item){item.qty++; save();}}
+function kurangQty(id){const item=keranjang.find(x=>x.id===id); if(item){item.qty--; if(item.qty<=0){keranjang=keranjang.filter(x=>x.id!==id);} save();}}
+function hapusItem(id){keranjang=keranjang.filter(x=>x.id!==id); save();}
+
+function render(){
+  let total=0,jml=0;
+  keranjang.forEach(i=>{total+=produk[i.id].harga*i.qty;jml+=i.qty});
+  document.getElementById('total').textContent='Rp'+total.toLocaleString('id-ID');
+  document.getElementById('jumlah').textContent=jml;
+  for(const id in produk){
+    const item=keranjang.find(x=>x.id===id);
+    const addBtn=document.querySelector(`.btn-add[data-id="${id}"]`); 
+    const box=document.getElementById(`box-${id}`);
+    const qtySpan=document.getElementById(`qty-${id}`);
+    const delBtn=document.querySelector(`.hapus-btn[data-id="${id}"]`);
+    if(item){addBtn.style.display='none';box.style.display='flex';qtySpan.textContent=item.qty; delBtn.style.display='block'}
+    else{addBtn.style.display='block'; box.style.display='none';delBtn.style.display='none'}
+  }
+}
+
+function filterKat(kat){
+  document.querySelectorAll('#kategori a').forEach(a=>a.classList.remove('active'));
+  document.querySelector(`#kategori a[data-kat="${kat}"]`).classList.add('active');
+  document.querySelectorAll('.card').forEach(card=>{
+    if(kat==='all'||card.dataset.kat===kat){card.classList.remove('hide')}else{card.classList.add('hide')}
+  });
+}
+
+document.getElementById('kategori').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;filterKat(a.dataset.kat);});
+
+document.body.addEventListener('click',function(e){
+  const btn=e.target.closest('button'); if(!btn)return;
+  const card=btn.closest('.card'); const id=card?card.dataset.id:null;
+  
+  if(btn.classList.contains('btn-add')){addToCart(id); return}
+  if(btn.classList.contains('btn-plus')){tambahQty(id); return}
+  if(btn.classList.contains('btn-minus')){kurangQty(id); return}
+  if(btn.classList.contains('hapus-btn')){hapusItem(id); return}
+  if(btn.id==='btn-wa'){
+    if(keranjang.length===0){alert('Keranjang kosong'); return}
+    let msg='Halo Warung Bu Sari, saya mau pesan:%0A%0A';
+    keranjang.forEach((i,n)=>{const sub=produk[i.id].harga*i.qty; msg+=`${n+1}. ${produk[i.id].nama} x${i.qty} = Rp${sub.toLocaleString('id-ID')}%0A`});
+    const total=keranjang.reduce((s,i)=>s+produk[i.id].harga*i.qty,0);
+    msg+=`%0ATOTAL: Rp${total.toLocaleString('id-ID')}`;
+    window.location.href=`https://wa.me/628388086601?text=${msg}`
+  }
+});
+render();
+</script>
+
+</script>
+</body>
+</html>
